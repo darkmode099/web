@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BERLINER — مكتبة الأفلام والمسلسلات الألمانية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cormorant+Garamond:wght@600;700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg-deep: #050C0A;
+      --bg-card: #0B1714;
+      --copper: #D97757;
+      --bronze: #E5987E;
+      --ivory: #FAF7F2;
+      --sage: #9EB0A9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg-deep);
+      color: var(--ivory);
+      font-family: 'Cairo', 'Inter', system-ui, sans-serif;
+      min-height: 100vh;
+    }
+    .font-editorial { font-family: 'Cormorant Garamond', Georgia, serif; letter-spacing: 0.08em; }
+    .font-latin { font-family: 'Inter', system-ui, sans-serif; }
+    .de-ribbon {
+      height: 3px;
+      background: linear-gradient(90deg, #111111 0%, #111111 33%, #C81E1E 33%, #C81E1E 66%, #E5B94C 66%, #E5B94C 100%);
+    }
+    .luxury-card {
+      background: linear-gradient(155deg, rgba(16, 33, 28, 0.94), rgba(7, 15, 13, 0.98));
+      border: 1px solid rgba(217, 119, 87, 0.25);
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .luxury-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(229, 152, 126, 0.6);
+    }
+    .ad-box {
+      background: rgba(11, 23, 20, 0.9);
+      border: 1.5px dashed rgba(239, 68, 68, 0.45);
+      border-radius: 1.25rem;
+      padding: 0.85rem 1rem;
+    }
+    .warn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(220, 38, 38, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      color: #FCA5A5;
+      padding: 0.3rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+    .copper-btn {
+      background: linear-gradient(135deg, #D97757 0%, #B85B3D 100%);
+      color: #FAF7F2;
+    }
+  </style>
+</head>
+<body>
+  <div class="de-ribbon w-full"></div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-30 bg-[#050C0A]/90 backdrop-blur-xl border-b border-[#D97757]/20">
+    <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+      <button id="home-logo-btn" type="button" class="flex items-center gap-2.5 text-right">
+        <div class="w-9 h-9 rounded-xl bg-[#D97757]/20 border border-[#D97757]/45 flex items-center justify-center">
+          <i data-lucide="clapperboard" class="w-5 h-5 text-[#E5987E]"></i>
+        </div>
+        <div>
+          <span class="font-editorial text-xl sm:text-2xl font-bold text-[#FAF7F2]">BERLINER</span>
+          <p class="text-[11px] text-[#9EB0A9]">مكتبة الأفلام والمسلسلات الألمانية</p>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <button id="nav-series-btn" type="button" class="px-3 py-1.5 rounded-xl bg-[#0B1714] border border-[#D97757]/30 text-xs font-bold text-[#FAF7F2] hover:border-[#D97757]">المسلسلات</button>
+        <button id="nav-movies-btn" type="button" class="px-3 py-1.5 rounded-xl bg-[#0B1714] border border-[#D97757]/30 text-xs font-bold text-[#FAF7F2] hover:border-[#D97757]">الأفلام</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
+    <!-- HOME VIEW -->
+    <section id="home-view" class="space-y-6">
+      <div id="home-feed" class="space-y-6"></div>
+    </section>
+
+    <!-- WATCH / DETAIL VIEW -->
+    <section id="watch-view" class="hidden space-y-5">
+      <div class="flex items-center justify-between">
+        <button id="watch-back-btn" type="button" class="px-4 py-2 rounded-xl bg-[#0B1714] border border-[#D97757]/40 text-sm font-bold text-[#FAF7F2] hover:border-[#D97757]">
+          → رجوع للقائمة
+        </button>
+        <a href="#watch-target" class="px-3.5 py-2 rounded-xl bg-[#D97757]/15 border border-[#D97757]/40 text-xs font-bold text-[#E5987E]">
+          الانتقال للمصادر بالأسفل ↓
+        </a>
+      </div>
+
+      <div id="watch-content" class="space-y-5"></div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 py-6 text-center text-xs text-[#9EB0A9]">
+    BERLINER — جميع الحقوق محفوظة لـ <span class="text-[#E5987E] font-bold">منصة أثر</span> © 2026
+  </footer>
+
+  <!-- Adsterra Scripts -->
+  <script type="text/javascript">
+    atOptions = {
+      'key' : '5319148046d4bae886b73c2ef516befb',
+      'format' : 'iframe',
+      'height' : 50,
+      'width' : 320,
+      'params' : {}
+    };
+  </script>
+  <script async="async" data-cfasync="false" src="https://bauval.org/21/10b2bdca6f529e1ac74fe95075ba918f"></script>
+
+  <script>
+    const ITEMS = [{"id": "ser-dark", "type": "series", "title": "Dark", "arTitle": "مسلسل دارك (Dark)", "creator": "Baran bo Odar • Netflix", "meta": "2017–2020 • 3 مواسم", "desc": "أشهر مسلسل ألماني في التاريخ الحديث؛ يبدأ باختفاء طفل في بلدة فيندن ليكشف شبكة معقدة من الأسرار العائلية والسفر عبر الزمن بين أربعة أجيال.", "sources": [{"label": "مشاهدة على Netflix", "url": "https://www.netflix.com/search?q=Dark"}, {"label": "صفحة العمل على IMDb", "url": "https://www.imdb.com/find/?q=Dark+2017"}]}, {"id": "ser-babylon", "type": "series", "title": "Babylon Berlin", "arTitle": "بابل برلين (Babylon Berlin)", "creator": "Tom Tykwer • Sky / ARD", "meta": "2017–2026 • دراما تاريخية", "desc": "ملحمة بوليسية وتاريخية تدور في برلين عام 1929؛ محقق يتعاون مع كاتبة شابة لكشف مؤامرات الجريمة والسياسة.", "sources": [{"label": "مشاهدة على Netflix", "url": "https://www.netflix.com/title/80136321"}, {"label": "منصة ARD Mediathek", "url": "https://www.ardmediathek.de/suche/Babylon%20Berlin"}]}, {"id": "ser-deutschland83", "type": "series", "title": "Deutschland 83", "arTitle": "ألمانيا 83 (Deutschland 83)", "creator": "Anna & Jörg Winger • RTL", "meta": "2015 • حائز على إيمي", "desc": "جندي شاب من ألمانيا الشرقية يُزرع كجاسوس سري في جيش ألمانيا الغربية عام 1983 وسط ذروة الحرب الباردة.", "sources": [{"label": "بحث على JustWatch", "url": "https://www.justwatch.com/de/Serie/Deutschland-83"}, {"label": "صفحة العمل على IMDb", "url": "https://www.imdb.com/find/?q=Deutschland+83"}]}, {"id": "ser-htsdof", "type": "series", "title": "How to Sell Drugs Online (Fast)", "arTitle": "كيف تبيع المخدرات أونلاين بسرعة", "creator": "Philipp Käßbohrer • Netflix", "meta": "2019–2025 • 4 مواسم", "desc": "مراهق ألماني عبقري في البرمجة يطلق متجراً إلكترونياً من غرفته فتخرج الأمور عن السيطرة في كوميديا تقنية مثيرة.", "sources": [{"label": "مشاهدة على Netflix", "url": "https://www.netflix.com/search?q=How%20to%20Sell%20Drugs%20Online"}, {"label": "صفحة العمل على IMDb", "url": "https://www.imdb.com/find/?q=How+to+Sell+Drugs+Online+Fast"}]}, {"id": "ser-kleo", "type": "series", "title": "Kleo", "arTitle": "كليو (Kleo)", "creator": "Hanno Hackfort • Netflix", "meta": "2022–2024 • موسمان", "desc": "قاتلة محترفة سابقة في جهاز الستازي تخرج من السجن بعد سقوط جدار برلين وتنطلق في رحلة انتقام ذكية.", "sources": [{"label": "مشاهدة على Netflix", "url": "https://www.netflix.com/search?q=Kleo"}, {"label": "صفحة العمل على IMDb", "url": "https://www.imdb.com/find/?q=Kleo+2022"}]}, {"id": "ser-1899", "type": "series", "title": "1899", "arTitle": "مسلسل 1899", "creator": "Baran bo Odar • Netflix", "meta": "2022 • غموض", "desc": "مسافرون مهاجرون على متن باخرة متجهة إلى نيويورك عام 1899 يواجهون كابوساً غامضاً بعد العثور على سفينة مفقودة.", "sources": [{"label": "مشاهدة على Netflix", "url": "https://www.netflix.com/search?q=1899"}, {"label": "صفحة العمل على IMDb", "url": "https://www.imdb.com/find/?q=1899+2022"}]}, {"id": "ser-dasboot", "type": "series", "title": "Das Boot", "arTitle": "الغواصة (Das Boot)", "creator": "Bavaria Fiction • Sky", "meta": "2018–2023 • 4 مواسم", "desc": "صراع البقاء لطاقم غواصة ألمانية في الحرب العالمية الثانية بالتوازي مع حركة المقاومة في الميناء.", "sources": [{"label": "بحث على JustWatch", "url": "https://www.justwatch.com/de/Serie/Das-Boot"}, {"label": "صفحة العمل على IMDb", "url": "https://www.imdb.com/find/?q=Das+Boot+2018"}]}, {"id": "ser-dogs", "type": "series", "title": "Dogs of Berlin", "arTitle": "كلاب برلين (Dogs of Berlin)", "creator": "Christian Alvart • Netflix", "meta": "2018 • 10 حلقات", "desc": "مقتل نجم كرة قدم قبيل مباراة دولية يضطر محققين متناقضين للغوص في عالم العصابات والمراهنات في برلين.", "sources": [{"label": "مشاهدة على Netflix", "url": "https://www.netflix.com/search?q=Dogs%20of%20Berlin"}, {"label": "صفحة العمل على IMDb", "url": "https://www.imdb.com/find/?q=Dogs+of+Berlin"}]}, {"id": "ser-tatort", "type": "series", "title": "Tatort", "arTitle": "مسرح الجريمة (Tatort)", "creator": "ARD", "meta": "1970–الآن • أيقونة بوليسية", "desc": "أشهر وأطول مسلسل بوليسي في تاريخ التلفزيون الألماني؛ كل حلقة تدور في مدينة ألمانية مختلفة.", "sources": [{"label": "مشاهدة مجانية على ARD", "url": "https://www.ardmediathek.de/tatort"}, {"label": "صفحة العمل على IMDb", "url": "https://www.imdb.com/find/?q=Tatort"}]}, {"id": "ser-4blocks", "type": "series", "title": "4 Blocks", "arTitle": "4 بلوكات (4 Blocks)", "creator": "Marvin Kren • TNT Serie", "meta": "2017–2019 • 3 مواسم", "desc": "دراما جريمة واقعية تدور في حي نويكولن في برلين حول زعيم عائلة يحاول الخروج من عالم الجريمة.", "sources": [{"label": "بحث على JustWatch", "url": "https://www.justwatch.com/de/Serie/4-Blocks"}, {"label": "صفحة العمل على IMDb", "url": "https://www.imdb.com/find/?q=4+Blocks"}]}, {"id": "mov-leben", "type": "movies", "title": "Das Leben der Anderen", "arTitle": "حياة الآخرين (2006)", "creator": "Florian Henckel von Donnersmarck", "meta": "2006 • 137 دقيقة • أوسكار", "desc": "ضابط في مخابرات ألمانيا الشرقية يراقب كاتباً مسرحياً، لكنه يتأثر تدريجياً بإنسانيته وفنه.", "sources": [{"label": "بحث المشاهدة على JustWatch", "url": "https://www.justwatch.com/de/Film/Das-Leben-der-Anderen"}, {"label": "صفحة الفيلم على IMDb", "url": "https://www.imdb.com/find/?q=Das+Leben+der+Anderen"}]}, {"id": "mov-untergang", "type": "movies", "title": "Der Untergang", "arTitle": "السقوط (2004)", "creator": "Oliver Hirschbiegel", "meta": "2004 • 156 دقيقة", "desc": "دراما تاريخية تروي الأيام العشرة الأخيرة في القبو المحصن ببرلين عام 1945.", "sources": [{"label": "بحث المشاهدة على JustWatch", "url": "https://www.justwatch.com/de/Film/Der-Untergang"}, {"label": "صفحة الفيلم على IMDb", "url": "https://www.imdb.com/find/?q=Der+Untergang+2004"}]}, {"id": "mov-goodbyelenin", "type": "movies", "title": "Good Bye, Lenin!", "arTitle": "وداعاً لينين! (2003)", "creator": "Wolfgang Becker", "meta": "2003 • 121 دقيقة", "desc": "تستيقظ أم من غيبوبة بعد سقوط الجدار، فيبتكر ابنها خدعة عبقرية لإيهامها أن ألمانيا الشرقية ما زالت قائمة.", "sources": [{"label": "بحث المشاهدة على JustWatch", "url": "https://www.justwatch.com/de/Film/Good-Bye-Lenin"}, {"label": "صفحة الفيلم على IMDb", "url": "https://www.imdb.com/find/?q=Good+Bye+Lenin"}]}, {"id": "mov-lola", "type": "movies", "title": "Lola rennt", "arTitle": "اركضي لولا (1998)", "creator": "Tom Tykwer", "meta": "1998 • 81 دقيقة", "desc": "أمام لولا 20 دقيقة فقط لتدبير 100 ألف مارك لإنقاذ حبيبها في شوارع برلين عبر ثلاثة مسارات زمنية.", "sources": [{"label": "بحث المشاهدة على JustWatch", "url": "https://www.justwatch.com/de/Film/Lola-rennt"}, {"label": "صفحة الفيلم على IMDb", "url": "https://www.imdb.com/find/?q=Lola+rennt"}]}, {"id": "mov-imwesten", "type": "movies", "title": "Im Westen nichts Neues", "arTitle": "كل شيء هادئ على الجبهة الغربية (2022)", "creator": "Edward Berger • Netflix", "meta": "2022 • 148 دقيقة • 4 أوسكار", "desc": "اقتباس بصري مذهل للرواية الألمانية الشهيرة عن شاب يندفع للجبهة في الحرب العالمية الأولى.", "sources": [{"label": "مشاهدة على Netflix", "url": "https://www.netflix.com/search?q=Im%20Westen%20nichts%20Neues"}, {"label": "صفحة الفيلم على IMDb", "url": "https://www.imdb.com/find/?q=Im+Westen+nichts+Neues+2022"}]}, {"id": "mov-dasboot", "type": "movies", "title": "Das Boot", "arTitle": "الغواصة (1981)", "creator": "Wolfgang Petersen", "meta": "1981 • 149 دقيقة", "desc": "التحفة السينمائية الأيقونية داخل غواصة U-96 في المحيط الأطلسي.", "sources": [{"label": "بحث المشاهدة على JustWatch", "url": "https://www.justwatch.com/de/Film/Das-Boot"}, {"label": "صفحة الفيلم على IMDb", "url": "https://www.imdb.com/find/?q=Das+Boot+1981"}]}, {"id": "mov-metropolis", "type": "movies", "title": "Metropolis", "arTitle": "متروبوليس (1927)", "creator": "Fritz Lang", "meta": "1927 • تراث اليونسكو", "desc": "تحفة المخرج فريتس لانغ التعبيرية التي رسمت ملامح مدن المستقبل والروبوتات قبل قرن كامل.", "sources": [{"label": "بحث المشاهدة على JustWatch", "url": "https://www.justwatch.com/de/Film/Metropolis-1927"}, {"label": "صفحة الفيلم على IMDb", "url": "https://www.imdb.com/find/?q=Metropolis+1927"}]}, {"id": "mov-diewelle", "type": "movies", "title": "Die Welle", "arTitle": "الموجة (2008)", "creator": "Dennis Gansel", "meta": "2008 • 107 دقائق", "desc": "أستاذ ثانوية يطلق تجربة أسبوعية حول الدكتاتورية فينجرف الطلاب بسرعة نحو التطرف والانصياع.", "sources": [{"label": "بحث المشاهدة على JustWatch", "url": "https://www.justwatch.com/de/Film/Die-Welle"}, {"label": "صفحة الفيلم على IMDb", "url": "https://www.imdb.com/find/?q=Die+Welle+2008"}]}, {"id": "mov-gegen", "type": "movies", "title": "Gegen die Wand", "arTitle": "ضد الحائط (2004)", "creator": "Fatih Akin", "meta": "2004 • 121 دقيقة • الدب الذهبي", "desc": "دراما عاطفية من هامبورغ حائزة على الدب الذهبي في مهرجان برلين.", "sources": [{"label": "بحث المشاهدة على JustWatch", "url": "https://www.justwatch.com/de/Film/Gegen-die-Wand"}, {"label": "صفحة الفيلم على IMDb", "url": "https://www.imdb.com/find/?q=Gegen+die+Wand"}]}, {"id": "mov-himmel", "type": "movies", "title": "Der Himmel über Berlin", "arTitle": "سماء برلين / أجنحة الرغبة (1987)", "creator": "Wim Wenders", "meta": "1987 • جائزة كان", "desc": "قصيدة بصرية شاعرية عن ملائكة يتجولون فوق برلين المقسمة ويصغون لأفكار البشر.", "sources": [{"label": "بحث المشاهدة على JustWatch", "url": "https://www.justwatch.com/de/Film/Der-Himmel-ueber-Berlin"}, {"label": "صفحة الفيلم على IMDb", "url": "https://www.imdb.com/find/?q=Der+Himmel+uber+Berlin"}]}];
+
+    function adBlock(label, slotType, slotId) {
+      let inner = "";
+      if (slotType === "native") {
+        inner = `<div id="container-10b2bdca6f529e1ac74fe95075ba918f" class="min-h-[90px] flex items-center justify-center text-xs text-[#9EB0A9]">مساحة إعلانية (Native Banner)</div>`;
+      } else if (slotType === "banner320") {
+        inner = `<div id="${slotId}" class="min-h-[54px] flex items-center justify-center text-xs text-[#9EB0A9] bg-black/30 rounded-xl border border-white/10">إعلان 320×50 — جاهز للعرض</div>`;
+      } else {
+        inner = `<div id="${slotId}" class="min-h-[72px] flex items-center justify-center text-xs text-[#9EB0A9] bg-black/30 rounded-xl border border-white/10">مساحة إعلانية إضافية (Adsterra Slot)</div>`;
+      }
+
+      return `
+        <div class="ad-box space-y-2.5 text-center">
+          <div class="flex justify-center">
+            <span class="warn-pill">
+              <i data-lucide="alert-triangle" class="w-4 h-4 text-yellow-400 shrink-0"></i>
+              <span>${label}</span>
+            </span>
+          </div>
+          ${inner}
+        </div>
+      `;
+    }
+
+    function cardHtml(item, idx) {
+      const badge = item.type === "series" ? "مسلسل ألماني" : "فيلم ألماني";
+      return `
+        <article class="luxury-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 cursor-pointer" data-watch-id="${item.id}">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2 text-[11px]">
+              <span class="px-2.5 py-0.5 rounded-full bg-[#D97757]/20 text-[#E5987E] font-bold">${badge} #${idx + 1}</span>
+              <span class="text-[#9EB0A9]">${item.meta}</span>
+            </div>
+            <h3 class="text-base font-extrabold text-[#FAF7F2]">${item.arTitle}</h3>
+            <p class="font-latin text-xs text-[#E5987E]" dir="ltr">${item.title}</p>
+            <p class="text-xs text-[#9EB0A9] line-clamp-2">${item.desc}</p>
+          </div>
+          <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+            <span class="font-latin text-[#9EB0A9] truncate">${item.creator}</span>
+            <span class="copper-btn px-3 py-1.5 rounded-xl font-bold shrink-0">فتح المصادر</span>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderHome() {
+      const series = ITEMS.filter(x => x.type === "series");
+      const movies = ITEMS.filter(x => x.type === "movies");
+
+      const chunks = [];
+      chunks.push(adBlock("تنبيه: إعلان خارجي — تصفح المسلسلات والأفلام بالأسفل ↓", "native", "ad-home-top"));
+
+      const maxLen = Math.max(series.length, movies.length);
+      for (let i = 0; i < maxLen; i++) {
+        if (series[i]) {
+          if (i === 0) chunks.push(`<div id="sec-series"></div>`);
+          chunks.push(cardHtml(series[i], i));
+          chunks.push(adBlock("تنبيه: إعلان خارجي — التالي بالأسفل ↓", i === 0 ? "banner320" : "extra", "ad-s-" + i));
+        }
+        if (movies[i]) {
+          if (i === 0) chunks.push(`<div id="sec-movies"></div>`);
+          chunks.push(cardHtml(movies[i], i));
+          chunks.push(adBlock("تنبيه: إعلان خارجي — التالي بالأسفل ↓", "extra", "ad-m-" + i));
+        }
+      }
+
+      document.getElementById("home-feed").innerHTML = chunks.join("");
+    }
+
+    function openWatch(id, push = true) {
+      const item = ITEMS.find(x => x.id === id);
+      if (!item) return;
+
+      document.getElementById("home-view").classList.add("hidden");
+      document.getElementById("watch-view").classList.remove("hidden");
+
+      if (push) {
+        try { window.history.pushState({ watch: id }, "", "?watch=" + encodeURIComponent(id)); } catch (e) {}
+      }
+
+      const sourcesHtml = item.sources.map(s => `
+        <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="copper-btn px-5 py-3 rounded-2xl text-sm font-extrabold inline-flex items-center gap-2">
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+          <span>${s.label}</span>
+        </a>
+      `).join("");
+
+      const html = [
+        `<div class="rounded-2xl bg-[#D97757]/12 border border-[#D97757]/35 p-4 text-center space-y-1">
+           <p class="text-sm font-extrabold text-[#FAF7F2]">أنت الآن في صفحة: ${item.arTitle}</p>
+           <p class="text-xs text-[#E5987E]">انزل للأسفل بعد الإعلانات للوصول إلى روابط ومصادر المشاهدة ↓</p>
+         </div>`,
+        adBlock("تحذير: إعلان خارجي (1 من 3) — انزل جوا حتى تشوف " + item.title + " ↓", "native", "ad-watch-1"),
+        adBlock("تحذير: إعلان خارجي (2 من 3) — انزل للأسفل للوصول إلى " + item.title + " ↓", "banner320", "ad-watch-2"),
+        adBlock("تحذير: إعلان خارجي (3 من 3) — " + item.title + " مباشرة أسفل هذا الإعلان ↓", "extra", "ad-watch-3"),
+        `<article id="watch-target" class="luxury-card rounded-3xl p-6 sm:p-8 space-y-5 border-2 border-[#D97757]/60">
+           <div class="flex flex-wrap items-center gap-2 text-xs">
+             <span class="px-3 py-1 rounded-full bg-[#D97757]/20 text-[#E5987E] font-bold">${item.type === "series" ? "مسلسل ألماني" : "فيلم ألماني"}</span>
+             <span class="px-3 py-1 rounded-full bg-white/5 text-[#9EB0A9]">${item.meta}</span>
+             <span class="font-latin px-3 py-1 rounded-full bg-white/5 text-[#9EB0A9]">${item.creator}</span>
+           </div>
+           <div>
+             <h1 class="text-2xl sm:text-3xl font-extrabold text-[#FAF7F2]">${item.arTitle}</h1>
+             <p class="font-latin text-sm text-[#E5987E] mt-1" dir="ltr">${item.title}</p>
+           </div>
+           <p class="text-sm text-[#FAF7F2]/90 leading-relaxed">${item.desc}</p>
+           <div class="pt-2 space-y-2.5">
+             <p class="text-xs font-bold text-[#E5987E]">مصادر المشاهدة والمعلومات الرسمية:</p>
+             <div class="flex flex-wrap gap-3">${sourcesHtml}</div>
+           </div>
+         </article>`,
+        adBlock("تحذير: إعلان خارجي (4 من 5) — أسفل العمل", "extra", "ad-watch-4"),
+        adBlock("تحذير: إعلان خارجي (5 من 5) — نهاية الصفحة", "extra", "ad-watch-5")
+      ].join("");
+
+      document.getElementById("watch-content").innerHTML = html;
+      if (window.lucide) window.lucide.createIcons();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showHome(fromPop = false) {
+      document.getElementById("watch-view").classList.add("hidden");
+      document.getElementById("home-view").classList.remove("hidden");
+      if (!fromPop && window.location.search.includes("watch=")) {
+        try { window.history.pushState({}, "", window.location.pathname); } catch (e) {}
+      }
+      if (window.lucide) window.lucide.createIcons();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    window.addEventListener("popstate", () => {
+      const params = new URLSearchParams(window.location.search);
+      const w = params.get("watch");
+      if (w) openWatch(w, false);
+      else showHome(true);
+    });
+
+    document.getElementById("home-feed").addEventListener("click", e => {
+      const card = e.target.closest("[data-watch-id]");
+      if (card) openWatch(card.dataset.watchId, true);
+    });
+    document.getElementById("watch-back-btn").addEventListener("click", () => showHome(false));
+    document.getElementById("home-logo-btn").addEventListener("click", () => showHome(false));
+    document.getElementById("nav-series-btn").addEventListener("click", () => {
+      showHome(false);
+      setTimeout(() => document.getElementById("sec-series")?.scrollIntoView({ behavior: "smooth" }), 50);
+    });
+    document.getElementById("nav-movies-btn").addEventListener("click", () => {
+      showHome(false);
+      setTimeout(() => document.getElementById("sec-movies")?.scrollIntoView({ behavior: "smooth" }), 50);
+    });
+
+    renderHome();
+    const initWatch = new URLSearchParams(window.location.search).get("watch");
+    if (initWatch) {
+      openWatch(initWatch, false);
+    } else if (window.lucide) {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>
